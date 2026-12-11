@@ -53,7 +53,9 @@
 					geolocateControl._geolocateButton.classList.remove('maplibregl-ctrl-geolocate-active');
 					geolocateControl._geolocateButton.classList.remove('maplibregl-ctrl-geolocate-background');
 					geolocateControl._geolocateButton.classList.remove('maplibregl-ctrl-geolocate-background-error');
-					geolocateControl._clearWatch();
+					if (geolocateControl._geolocationWatchID !== undefined) {
+						geolocateControl._clearWatch();
+					}
 				}
 
 				map.flyTo({
@@ -577,7 +579,9 @@
 			geolocateControl.on('error', () => {
 				if (geolocateControl) {
 					geolocateControl._watchState = 'OFF';
-					geolocateControl._clearWatch();
+					if (geolocateControl._geolocationWatchID !== undefined) {
+						geolocateControl._clearWatch();
+					}
 				}
 			});
 			
